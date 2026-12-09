@@ -55,15 +55,10 @@ jobs:
           distribution: 'temurin'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
-          api-level: 29
-          ndk: 30.0.16248370
-          build-tools: 36.1.0
-          cmake: 3.22.1
-
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses || true
+          packages: 'platform-tools platforms;android-37.0 build-tools;36.1.0 ndk;30.0.16248370'
+          accept-android-sdk-licenses: true
 
       - name: Set up Rust
         uses: actions-rs/toolchain@v1
