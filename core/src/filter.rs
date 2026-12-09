@@ -280,7 +280,7 @@ mod tests {
     }
 
     #[test]
-    fn adblock_rules_cover_subdomains() {
+    fn ads_filter_rules_cover_subdomains() {
         let f = set(&["! comment\n||doubleclick.net^\n"]);
         assert_eq!(f.check("doubleclick.net"), Verdict::Blocked(0));
         assert_eq!(f.check("ad.g.DoubleClick.net."), Verdict::Blocked(0));

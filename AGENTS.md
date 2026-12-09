@@ -3,7 +3,7 @@
 On-device ad/tracker blocker for Android built on `VpnService`.
 
 - `app/` – Kotlin + Jetpack Compose app (UI, `BlockerVpnService`, JNI bridge `core/NativeCore.kt`).
-- `core/` – Rust packet engine (`libadblockcore.so`): user-space TCP/IP stack (`ipstack`) on the VPN
+- `core/` – Rust packet engine (`libadsdowncore.so`): user-space TCP/IP stack (`ipstack`) on the VPN
   interface, relays flows through real sockets. The app excludes its own package from the VPN so the
   core's sockets do not loop back.
 - VPN addresses in `app/.../vpn/VpnConfig.kt` must match the constants in `core/src/engine.rs`.
@@ -46,7 +46,7 @@ On-device ad/tracker blocker for Android built on `VpnService`.
 - Rust unit tests: `cd core && cargo test`
 - Debug APK (also builds the Rust core via the `buildRustCore` task): `./gradlew assembleDebug`
 - Install on phone: `adb install -r app/build/outputs/apk/debug/app-debug.apk`
-- Core logs: `adb logcat -s adblockcore BlockerVpnService`
+- Core logs: `adb logcat -s AdsDown BlockerVpnService`
 
 ## Versions
 

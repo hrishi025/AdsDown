@@ -103,7 +103,7 @@
     <string name="list_not_downloaded">Not downloaded yet</string>
     <string name="action_add_list">Add list</string>
     <string name="add_list_title">Add a filter list</string>
-    <string name="add_list_body">Paste the address of a list in AdGuard, Adblock Plus, hosts or plain-domain format.</string>
+    <string name="add_list_body">Paste the address of a supported filter list, hosts file or plain-domain list.</string>
     <string name="add_list_name">Name (optional)</string>
     <string name="action_add">Add</string>
     <string name="user_rules_header">Your rules</string>

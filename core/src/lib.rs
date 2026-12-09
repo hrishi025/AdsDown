@@ -52,7 +52,7 @@ mod android {
         ONCE.call_once(|| {
             android_logger::init_once(
                 android_logger::Config::default()
-                    .with_tag("adblockcore")
+                    .with_tag("AdsDown")
                     .with_max_level(log::LevelFilter::Info),
             );
         });
@@ -148,10 +148,10 @@ mod android {
 
         let (shutdown_tx, shutdown_rx) = oneshot::channel::<()>();
         let engine_shared = shared.clone();
-        let spawned = std::thread::Builder::new().name("adblock-core".into()).spawn(move || {
+        let spawned = std::thread::Builder::new().name("adsdown-core".into()).spawn(move || {
             let runtime = match tokio::runtime::Builder::new_multi_thread()
                 .worker_threads(2)
-                .thread_name("adblock-worker")
+                .thread_name("adsdown-worker")
                 .enable_all()
                 .build()
             {
@@ -305,7 +305,7 @@ mod android {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_com_adblockvpn_app_core_NativeCore_start<'local>(
+    pub extern "system" fn Java_com_adsdown_app_core_NativeCore_start<'local>(
         mut env: JNIEnv<'local>,
         this: JObject<'local>,
         fd: jint,
@@ -315,7 +315,7 @@ mod android {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_com_adblockvpn_app_core_NativeCore_loadFilters<'local>(
+    pub extern "system" fn Java_com_adsdown_app_core_NativeCore_loadFilters<'local>(
         mut env: JNIEnv<'local>,
         _this: JObject<'local>,
         handle: jlong,
@@ -326,7 +326,7 @@ mod android {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_com_adblockvpn_app_core_NativeCore_loadNetwork<'local>(
+    pub extern "system" fn Java_com_adsdown_app_core_NativeCore_loadNetwork<'local>(
         mut env: JNIEnv<'local>,
         _this: JObject<'local>,
         handle: jlong,
@@ -337,7 +337,7 @@ mod android {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_com_adblockvpn_app_core_NativeCore_generateCa<'local>(
+    pub extern "system" fn Java_com_adsdown_app_core_NativeCore_generateCa<'local>(
         mut env: JNIEnv<'local>,
         _this: JObject<'local>,
     ) -> jstring {
@@ -345,7 +345,7 @@ mod android {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_com_adblockvpn_app_core_NativeCore_startProxy<'local>(
+    pub extern "system" fn Java_com_adsdown_app_core_NativeCore_startProxy<'local>(
         mut env: JNIEnv<'local>,
         _this: JObject<'local>,
         handle: jlong,
@@ -357,7 +357,7 @@ mod android {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_com_adblockvpn_app_core_NativeCore_setAppRules<'local>(
+    pub extern "system" fn Java_com_adsdown_app_core_NativeCore_setAppRules<'local>(
         mut env: JNIEnv<'local>,
         _this: JObject<'local>,
         handle: jlong,
@@ -371,7 +371,7 @@ mod android {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_com_adblockvpn_app_core_NativeCore_stats<'local>(
+    pub extern "system" fn Java_com_adsdown_app_core_NativeCore_stats<'local>(
         mut env: JNIEnv<'local>,
         _this: JObject<'local>,
         handle: jlong,
@@ -381,7 +381,7 @@ mod android {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_com_adblockvpn_app_core_NativeCore_probeUpstream<'local>(
+    pub extern "system" fn Java_com_adsdown_app_core_NativeCore_probeUpstream<'local>(
         mut env: JNIEnv<'local>,
         _this: JObject<'local>,
         spec: JString<'local>,
@@ -391,7 +391,7 @@ mod android {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_com_adblockvpn_app_core_NativeCore_stop<'local>(_env: JNIEnv<'local>, _this: JObject<'local>, handle: jlong) {
+    pub extern "system" fn Java_com_adsdown_app_core_NativeCore_stop<'local>(_env: JNIEnv<'local>, _this: JObject<'local>, handle: jlong) {
         let _ = catch_unwind(|| stop(handle));
     }
 }

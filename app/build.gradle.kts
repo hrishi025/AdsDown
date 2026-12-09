@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "com.adblockvpn.app"
+    namespace = "com.adsdown.app"
     compileSdk = 37
     buildToolsVersion = "36.1.0"
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = "com.adblockvpn.app"
+        applicationId = "com.adsdown.app"
         minSdk = 29
         targetSdk = 36
         versionCode = 2

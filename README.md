@@ -37,4 +37,4 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The Gra
 ## Notes
 
 - AdsDown uses Android's single active VPN slot, so it cannot run at the same time as another VPN.
-- The Android application ID is currently `com.adblockvpn.app`; the visible app name is AdsDown.
+- The Android application ID is currently `com.adsdown.app`; the visible app name is AdsDown.
