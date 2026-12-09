@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AdsDown</string>
+    <string name="vpn_permission_denied">VPN permission is required to filter traffic.</string>
+
+    <!-- Navigation -->
+    <string name="tab_home">Protection</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_filters">Filters</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Notification and tile -->
+    <string name="notification_channel">Protection status</string>
+    <string name="notification_title">Protection is on</string>
+    <string name="notification_text">%1$s blocked today · %2$s requests</string>
+    <string name="action_pause">Turn off</string>
+    <string name="tile_on">Protected</string>
+    <string name="tile_off">Off</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_tagline">Ads, trackers and malware blocked in every app</string>
+    <string name="status_chip_on">ACTIVE</string>
+    <string name="status_chip_off">OFF</string>
+    <string name="hero_on_title">You\'re protected</string>
+    <string name="hero_off_title">Protection is off</string>
+    <string name="hero_on_body">%1$s · %2$s · %3$s rules</string>
+    <string name="hero_off_body">Tap to block ads, trackers and malware on every app</string>
+    <string name="metric_blocked_today">Blocked today</string>
+    <string name="metric_requests_today">Requests today</string>
+    <string name="metric_block_rate">Block rate</string>
+    <string name="private_dns_title">Private DNS is on</string>
+    <string name="private_dns_body">Android sends DNS around the blocker while Private DNS is on. Set it to Off in Network &amp; internet → Private DNS.</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="downloading_lists">Downloading filter lists…</string>
+    <string name="stat_session_blocked">Blocked this session</string>
+    <string name="stat_dns_queries">DNS queries</string>
+    <string name="stat_connections_checked">Connections checked</string>
+    <string name="stat_data">Data</string>
+    <string name="chart_title">Last 24 hours</string>
+    <string name="legend_requests">Requests</string>
+    <string name="legend_blocked">Blocked</string>
+    <string name="now">now</string>
+    <string name="top_hosts">Most blocked domains</string>
+    <string name="top_apps">Apps with most blocked requests</string>
+    <string name="action_see_all">See all</string>
+    <string name="nothing_yet">Nothing yet. Use your phone and come back.</string>
+    <string name="lifetime_title">Blocked all time</string>
+    <string name="lifetime_body">out of %1$s requests</string>
+
+    <!-- Activity -->
+    <string name="live">Live</string>
+    <string name="search_hint">Search domains or apps</string>
+    <string name="filter_all">All</string>
+    <string name="filter_blocked">Blocked</string>
+    <string name="filter_allowed">Allowed</string>
+    <string name="label_blocked">Blocked</string>
+    <string name="label_allowed">Allowed</string>
+    <string name="log_empty_title">No requests yet</string>
+    <string name="log_empty_body">Requests from your apps appear here as they happen.</string>
+    <string name="log_off_title">Protection is off</string>
+    <string name="log_off_body">Turn protection on to see what your apps connect to.</string>
+    <string name="sheet_blocked">Blocked</string>
+    <string name="sheet_allowed">Allowed</string>
+    <string name="detail_time">Time</string>
+    <string name="detail_type">Type</string>
+    <string name="detail_blocked_by">Blocked by</string>
+    <string name="detail_allowed_by">Allowed by</string>
+    <string name="detail_cname">Disguised as</string>
+    <string name="detail_cname_value">%1$s (CNAME)</string>
+    <string name="action_allow_domain">Always allow</string>
+    <string name="action_block_domain">Always block</string>
+    <string name="action_copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="rule_blocked">%1$s will always be blocked</string>
+    <string name="rule_allowed">%1$s will always be allowed</string>
+
+    <!-- Apps -->
+    <string name="apps_subtitle">Firewall, filtering and routing per app</string>
+    <string name="search_apps">Search apps</string>
+    <string name="sort_blocked">Most blocked</string>
+    <string name="sort_data">Most data</string>
+    <string name="sort_name">Name</string>
+    <string name="show_system">System</string>
+    <string name="apps_empty_title">No apps found</string>
+    <string name="apps_empty_body">Try another search or show system apps.</string>
+    <string name="app_row_stats">%1$s requests · %2$s blocked · %3$s</string>
+    <string name="rule_filter">Block ads &amp; trackers</string>
+    <string name="rule_filter_desc">Apply filter lists to this app</string>
+    <string name="rule_wifi">Allow Wi-Fi</string>
+    <string name="rule_wifi_desc">Off cuts this app off from the internet on Wi-Fi</string>
+    <string name="rule_mobile">Allow mobile data</string>
+    <string name="rule_mobile_desc">Off cuts this app off from the internet on mobile data</string>
+    <string name="rule_quic">Allow QUIC (HTTP/3)</string>
+    <string name="rule_quic_desc">On lets this app use HTTP/3 even when QUIC blocking is on</string>
+    <string name="rule_route">Route through protection</string>
+    <string name="rule_route_desc">Off sends this app around the VPN entirely (for apps that refuse VPNs)</string>
+
+    <!-- Filters -->
+    <string name="filters_summary">active rules from %1$d lists</string>
+    <string name="action_update">Update</string>
+    <string name="rules_count">%1$s rules</string>
+    <string name="list_not_downloaded">Not downloaded yet</string>
+    <string name="action_add_list">Add list</string>
+    <string name="add_list_title">Add a filter list</string>
+    <string name="add_list_body">Paste the address of a list in AdGuard, Adblock Plus, hosts or plain-domain format.</string>
+    <string name="add_list_name">Name (optional)</string>
+    <string name="action_add">Add</string>
+    <string name="user_rules_header">Your rules</string>
+    <string name="user_rule_hint">Domain, e.g. ads.example.com</string>
+    <string name="action_block">Block</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_remove">Remove</string>
+    <string name="user_rules_empty">No custom rules yet. You can also add them from the Activity screen.</string>
+
+    <!-- Settings -->
+    <string name="group_dns">DNS protection</string>
+    <string name="dns_server">DNS server</string>
+    <string name="dns_picker_body">Where allowed requests are resolved. Encrypted servers keep your browsing private from your network.</string>
+    <string name="action_test">Test speed</string>
+    <string name="testing">Testing…</string>
+    <string name="custom_dns">Custom server</string>
+    <string name="custom_dns_desc">DoH URL, tls:// address or IP, one per line</string>
+    <string name="plain_fallback">Fallback to network DNS</string>
+    <string name="plain_fallback_desc">Keep working if the encrypted server can\'t be reached</string>
+    <string name="optimistic_cache">Optimistic cache</string>
+    <string name="optimistic_cache_desc">Answer instantly from expired cache entries and refresh them in the background</string>
+    <string name="group_blocking">Blocking</string>
+    <string name="blocking_mode">Blocking mode</string>
+    <string name="blocked_ttl">Blocked answer lifetime: %1$d s</string>
+    <string name="group_filtering">Filtering</string>
+    <string name="block_quic">Block QUIC (HTTP/3)</string>
+    <string name="block_quic_desc">Apps fall back to HTTPS, where the domain is visible and can be blocked</string>
+    <string name="block_ech">Block Encrypted Client Hello</string>
+    <string name="block_ech_desc">Keeps server names readable so connection-level blocking works</string>
+    <string name="block_dot">Block DNS-over-TLS bypass</string>
+    <string name="block_dot_desc">Apps with built-in encrypted DNS fall back to the filtered DNS</string>
+    <string name="group_general">General</string>
+    <string name="start_on_boot">Start on boot</string>
+    <string name="start_on_boot_desc">Turn protection back on after a restart or update</string>
+    <string name="live_notification">Live notification</string>
+    <string name="live_notification_desc">Show today\'s blocked count in the notification</string>
+    <string name="always_on">Always-on VPN</string>
+    <string name="always_on_desc">Let Android keep protection running and block traffic without it</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="group_about">About</string>
+    <string name="reset_stats">Reset statistics</string>
+    <string name="reset_stats_desc">Clear history, charts and per-app counters</string>
+    <string name="reset_stats_confirm">All statistics will be deleted. Filters and settings stay.</string>
+    <string name="action_reset">Reset</string>
+    <string name="about_version">Version %1$s · own engine, no third-party code</string>
+
+    <string name="action_apply">Apply</string>
+    <string name="action_cancel">Cancel</string>
+</resources>
