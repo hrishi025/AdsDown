@@ -23,7 +23,7 @@ On Windows PowerShell, encode the file with:
 [Convert]::ToBase64String([IO.File]::ReadAllBytes("adsdown-upload.jks"))
 ```
 
-Run **Play Store AAB** from the Actions tab to build and verify a signed bundle. Release builds fail closed when the signing configuration is missing; the regular CI workflow only produces a debug APK.
+Run **Play Store AAB** from the Actions tab to build and verify a signed Play-flavor bundle. Release builds fail closed when signing is missing. CI builds both debug variants: `full` retains broad package visibility for the complete sideload experience, while `play` uses launcher-only package visibility. DNS and domain filtering remain unchanged; the Play flavor's per-app screen cannot list non-launchable apps. The ad-blocking policy concern remains unresolved for both variants.
 
 ## Store setup still required
 

@@ -41,8 +41,8 @@ DNS queries are sent to the resolver selected in the app. Filter lists are downl
 Debug APK artifacts are created by [GitHub Actions](https://github.com/hrishi025/AdsDown/actions/workflows/build.yml).
 
 1. Open the latest successful **Build APK** workflow run on `master`.
-2. Download and extract the `app-debug` artifact.
-3. Install `app-debug.apk` on an Android 10+ ARM64 device.
+2. Download and extract the `app-full-debug` artifact.
+3. Install `app-full-debug.apk` on an Android 10+ ARM64 device.
 4. Open AdsDown, choose your DNS and filters, then start protection and approve Android's VPN prompt.
 
 The signed Play Store bundle is built separately by the manual [Play Store AAB workflow](https://github.com/hrishi025/AdsDown/actions/workflows/play-release.yml) after upload-key secrets are configured. See [`PLAY_STORE_RELEASE.md`](PLAY_STORE_RELEASE.md).
@@ -65,7 +65,7 @@ Windows PowerShell:
 ```powershell
 rustup target add aarch64-linux-android
 cargo install cargo-ndk --version 4.1.2
-.\gradlew.bat assembleDebug
+.\gradlew.bat assembleFullDebug
 ```
 
 macOS or Linux:
@@ -73,10 +73,10 @@ macOS or Linux:
 ```sh
 rustup target add aarch64-linux-android
 cargo install cargo-ndk --version 4.1.2
-./gradlew assembleDebug
+./gradlew assembleFullDebug
 ```
 
-Gradle builds the Rust core for ARM64 as part of the APK build. If the NDK is not detected automatically, set `ANDROID_NDK_HOME` to the installed NDK directory. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+Gradle builds the Rust core for ARM64 as part of the APK build. If the NDK is not detected automatically, set `ANDROID_NDK_HOME` to the installed NDK directory. The full-featured sideload APK is written to `app/build/outputs/apk/full/debug/app-full-debug.apk`. The Play flavor uses narrower package visibility.
 
 Run the Rust unit tests separately:
 
@@ -109,7 +109,7 @@ See [`PLAY_STORE_RELEASE.md`](PLAY_STORE_RELEASE.md) for the signing, privacy, a
 
 ## Contributing
 
-Bug reports and feature requests are welcome in [GitHub Issues](https://github.com/hrishi025/AdsDown/issues). For code changes, open an issue first for larger proposals and include the results of `cargo test` and `./gradlew assembleDebug` in your pull request.
+Bug reports and feature requests are welcome in [GitHub Issues](https://github.com/hrishi025/AdsDown/issues). For code changes, open an issue first for larger proposals and include the results of `cargo test` and `./gradlew assembleFullDebug assemblePlayDebug` in your pull request.
 
 ## Support AdsDown
 

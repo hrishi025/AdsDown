@@ -6,7 +6,7 @@ AdsDown is maintained by `hrishi025`. AdsDown has no account system, analytics S
 
 ## Information processed on your device
 
-When protection is enabled, AdsDown routes network packets through Android's local `VpnService` interface so its filtering engine can apply DNS, hostname, and firewall rules. To display the Activity, statistics, and per-app controls, AdsDown processes network metadata such as domains, app identity, timestamps, and allow/block results. This information and the selected-app list are stored or processed locally and are not uploaded to AdsDown.
+When protection is enabled, AdsDown routes network packets through Android's local `VpnService` interface so its filtering engine can apply DNS, hostname, and firewall rules. To display the Activity, statistics, and per-app controls, AdsDown processes network metadata such as domains, app identity, timestamps, and allow/block results. AdsDown also queries installed apps locally for per-app controls. The Play flavor only sees launchable apps; the full sideload flavor uses broader package visibility. This information and the selected-app list are stored or processed locally and are not uploaded to AdsDown.
 
 Settings, custom rules, downloaded filter lists, and statistics are kept in the app's private storage. You can reset statistics in Settings. Uninstalling AdsDown removes its private app data.
 

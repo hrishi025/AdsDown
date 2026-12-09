@@ -76,7 +76,7 @@
     <string name="rule_allowed">%1$s will always be allowed</string>
 
     <!-- Apps -->
-    <string name="apps_subtitle">Firewall, filtering and routing for launchable apps</string>
+    <string name="apps_subtitle">Firewall, filtering and routing per app</string>
     <string name="search_apps">Search apps</string>
     <string name="sort_blocked">Most blocked</string>
     <string name="sort_data">Most data</string>

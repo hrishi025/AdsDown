@@ -60,13 +60,13 @@ jobs:
           test -n "$ADS_DOWN_KEY_ALIAS"
           test -n "$ADS_DOWN_KEY_PASSWORD"
           chmod +x gradlew
-          ./gradlew bundleRelease
-          jarsigner -verify app/build/outputs/bundle/release/app-release.aab > "$RUNNER_TEMP/aab-verify.log" 2>&1
+          ./gradlew bundlePlayRelease
+          jarsigner -verify app/build/outputs/bundle/playRelease/app-play-release.aab > "$RUNNER_TEMP/aab-verify.log" 2>&1
           grep -q "jar verified" "$RUNNER_TEMP/aab-verify.log" || { cat "$RUNNER_TEMP/aab-verify.log"; exit 1; }
 
       - name: Upload signed AAB
         uses: actions/upload-artifact@v4
         with:
           name: adsdown-play-release-aab
-          path: app/build/outputs/bundle/release/app-release.aab
+          path: app/build/outputs/bundle/playRelease/app-play-release.aab
           retention-days: 30

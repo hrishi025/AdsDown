@@ -35,6 +35,12 @@ android {
         ndk { abiFilters += "arm64-v8a" }
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("full") { dimension = "distribution" }
+        create("play") { dimension = "distribution" }
+    }
+
     signingConfigs {
         if (releaseSigningConfigured) {
             create("playRelease") {
