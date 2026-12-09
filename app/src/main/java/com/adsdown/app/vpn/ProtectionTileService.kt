@@ -9,6 +9,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import com.adsdown.app.MainActivity
 import com.adsdown.app.R
+import com.adsdown.app.Graph
 
 /** Quick Settings tile that toggles protection. Opens the app when VPN consent is still needed. */
 class ProtectionTileService : TileService() {
@@ -22,16 +23,12 @@ class ProtectionTileService : TileService() {
         super.onClick()
         if (VpnState.running.value) {
             BlockerVpnService.stop(this)
+        } else if (!Graph.settings.vpnDisclosureAccepted) {
+            openApp()
         } else if (VpnService.prepare(this) == null) {
             BlockerVpnService.start(this)
         } else {
-            val intent = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                startActivityAndCollapse(PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE))
-            } else {
-                @Suppress("DEPRECATION")
-                startActivityAndCollapse(intent)
-            }
+            openApp()
             return
         }
         qsTile?.apply {
@@ -48,5 +45,15 @@ class ProtectionTileService : TileService() {
         tile.subtitle = getString(if (on) R.string.tile_on else R.string.tile_off)
         tile.icon = Icon.createWithResource(this, R.drawable.ic_shield)
         tile.updateTile()
+    }
+
+    private fun openApp() {
+        val intent = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startActivityAndCollapse(PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE))
+        } else {
+            @Suppress("DEPRECATION")
+            startActivityAndCollapse(intent)
+        }
     }
 }

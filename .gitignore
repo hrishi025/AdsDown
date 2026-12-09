@@ -7,3 +7,6 @@ local.properties
 app/src/main/jniLibs/
 core/target/
 .git.backup.*/
+*.jks
+*.keystore
+keystore.properties

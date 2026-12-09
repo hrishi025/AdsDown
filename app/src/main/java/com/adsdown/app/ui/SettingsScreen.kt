@@ -1,6 +1,7 @@
 package com.adsdown.app.ui
 
 import android.content.Intent
+import android.net.Uri
 import android.provider.Settings as AndroidSettings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -437,6 +438,7 @@ private fun BackupPage() {
 
 @Composable
 private fun AboutPage() {
+    val context = LocalContext.current
     GlassCard(Modifier.fillMaxWidth(), tint = Brand.Teal, radius = 28.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             GlowIcon(Icons.Rounded.Shield, Brand.Teal, 52.dp)
@@ -446,7 +448,12 @@ private fun AboutPage() {
             }
         }
         Spacer(Modifier.height(10.dp))
-        Text("On-device ad and tracker blocking. Nothing you browse leaves your phone except to the DNS server you choose.", style = MaterialTheme.typography.bodySmall)
+        Text("On-device filtering. DNS queries go to your selected resolver and filter lists come from their publishers; AdsDown does not operate a VPN relay.", style = MaterialTheme.typography.bodySmall)
+    }
+    Group("Privacy") {
+        NavRow(Icons.Rounded.Info, "Privacy policy", "Data handled on-device and by selected providers") {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/hrishi025/AdsDown/blob/master/PRIVACY.md")))
+        }
     }
     Group("Data sources") {
         listOf(

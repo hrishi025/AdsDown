@@ -73,6 +73,11 @@ class BlockerVpnService : VpnService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!settings.vpnDisclosureAccepted && intent?.action != ACTION_STOP) {
+            settings.protectionWanted = false
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
         when (intent?.action) {
             ACTION_STOP -> {
                 settings.protectionWanted = false

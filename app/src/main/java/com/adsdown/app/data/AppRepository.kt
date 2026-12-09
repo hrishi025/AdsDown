@@ -14,14 +14,14 @@ import java.util.concurrent.ConcurrentHashMap
 
 data class AppInfo(val packageName: String, val uid: Int, val label: String, val system: Boolean)
 
-/** Installed apps that can use the network, plus label and icon lookup by UID. */
+/** Visible launchable apps that can use the network, plus label and icon lookup by UID. */
 class AppRepository(context: Context) {
     private val pm = context.applicationContext.packageManager
     private val ownPackage = context.packageName
     private val labels = ConcurrentHashMap<Int, String>()
     private val icons = LruCache<String, Bitmap>(256)
 
-    /** Slow (reads every package); call off the main thread. */
+    /** Slow (reads visible packages); call off the main thread. */
     fun networkApps(): List<AppInfo> =
         installedPackages()
             .filter { it.packageName != ownPackage && it.requestedPermissions?.contains(Manifest.permission.INTERNET) == true }

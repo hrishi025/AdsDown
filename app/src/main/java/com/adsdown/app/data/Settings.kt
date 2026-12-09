@@ -38,7 +38,7 @@ class Settings(context: Context) {
     fun exportJson(): String {
         val values = JSONObject()
         prefs.all.forEach { (key, value) ->
-            if (key.startsWith("https_ca")) return@forEach
+            if (key.startsWith("https_ca") || key == "vpn_disclosure_accepted") return@forEach
             values.put(key, when (value) {
                 is Set<*> -> JSONObject().put("set", JSONArray(value.toList()))
                 else -> value
@@ -60,7 +60,7 @@ class Settings(context: Context) {
         var applied = 0
         edit {
             values.keys().forEach { key ->
-                if (key.startsWith("https_ca") || key == "https_filtering_enabled") return@forEach
+                if (key.startsWith("https_ca") || key == "https_filtering_enabled" || key == "vpn_disclosure_accepted") return@forEach
                 when (val v = values.get(key)) {
                     is Boolean -> putBoolean(key, v)
                     is Int -> putInt(key, v)
@@ -135,6 +135,10 @@ class Settings(context: Context) {
     var protectionWanted: Boolean
         get() = prefs.getBoolean("protection_wanted", false)
         set(value) = edit { putBoolean("protection_wanted", value) }
+
+    var vpnDisclosureAccepted: Boolean
+        get() = prefs.getBoolean("vpn_disclosure_accepted", false)
+        set(value) = edit { putBoolean("vpn_disclosure_accepted", value) }
 
     var defaultExclusionsApplied: Boolean
         get() = prefs.getBoolean("default_exclusions_applied", true)

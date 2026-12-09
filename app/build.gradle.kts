@@ -5,6 +5,21 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val releaseStorePath = providers.environmentVariable("ADS_DOWN_STORE_FILE").orNull
+val releaseStorePassword = providers.environmentVariable("ADS_DOWN_STORE_PASSWORD").orNull
+val releaseKeyAlias = providers.environmentVariable("ADS_DOWN_KEY_ALIAS").orNull
+val releaseKeyPassword = providers.environmentVariable("ADS_DOWN_KEY_PASSWORD").orNull
+val releaseSigningConfigured =
+    !releaseStorePath.isNullOrBlank() &&
+        File(releaseStorePath).isFile &&
+        !releaseStorePassword.isNullOrBlank() &&
+        !releaseKeyAlias.isNullOrBlank() &&
+        !releaseKeyPassword.isNullOrBlank()
+
+if (gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) } && !releaseSigningConfigured) {
+    error("Release builds require the upload-key environment variables. See PLAY_STORE_RELEASE.md.")
+}
+
 android {
     namespace = "com.adsdown.app"
     compileSdk = 37
@@ -20,12 +35,23 @@ android {
         ndk { abiFilters += "arm64-v8a" }
     }
 
+    signingConfigs {
+        if (releaseSigningConfigured) {
+            create("playRelease") {
+                storeFile = file(releaseStorePath!!)
+                storePassword = releaseStorePassword!!
+                keyAlias = releaseKeyAlias!!
+                keyPassword = releaseKeyPassword!!
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseSigningConfigured) signingConfigs.getByName("playRelease") else null
         }
     }
 

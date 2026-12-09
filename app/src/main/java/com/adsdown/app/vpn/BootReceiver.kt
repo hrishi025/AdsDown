@@ -11,7 +11,7 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED)) return
         val settings = Graph.settings
-        if (settings.startOnBoot && settings.protectionWanted && VpnService.prepare(context) == null) {
+        if (settings.vpnDisclosureAccepted && settings.startOnBoot && settings.protectionWanted && VpnService.prepare(context) == null) {
             BlockerVpnService.start(context)
         }
     }

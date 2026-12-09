@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AdsDown Privacy Policy">
+  <title>AdsDown Privacy Policy</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #142033; background: #f4f7fb; }
+    body { margin: 0; padding: 40px 18px; }
+    main { max-width: 760px; margin: auto; padding: 36px; border: 1px solid #dbe4ef; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px #18355412; }
+    h1 { margin-top: 0; color: #087d68; }
+    h2 { margin-top: 2rem; font-size: 1.2rem; }
+    p, li { line-height: 1.65; }
+    a { color: #0759a8; }
+    .date { color: #52657d; }
+    @media (max-width: 520px) { body { padding: 16px 10px; } main { padding: 24px 18px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>AdsDown Privacy Policy</h1>
+  <p class="date">Last updated: December 9, 2026</p>
+  <p>AdsDown is maintained by <code>hrishi025</code>. AdsDown has no account system, analytics SDK, advertising SDK, or AdsDown-operated VPN relay. This policy describes the current app behavior.</p>
+
+  <h2>Information processed on your device</h2>
+  <p>When protection is enabled, AdsDown routes network packets through Android's local <code>VpnService</code> interface so its filtering engine can apply DNS, hostname, and firewall rules. To display the Activity, statistics, and per-app controls, AdsDown processes network metadata such as domains, app identity, timestamps, and allow/block results. This information and the selected-app list are stored or processed locally and are not uploaded to AdsDown.</p>
+  <p>Settings, custom rules, downloaded filter lists, and statistics are kept in the app's private storage. You can reset statistics in Settings. Uninstalling AdsDown removes its private app data.</p>
+
+  <h2>Information sent to other services</h2>
+  <ul>
+    <li>DNS queries are sent to the DNS resolver selected in AdsDown. Depending on your selection, DNS uses plain DNS, DNS-over-TLS, or DNS-over-HTTPS. The selected resolver may receive and process those queries under its own privacy policy.</li>
+    <li>Enabled filter lists are downloaded from their publishers. Custom lists are downloaded from the URLs you enter. Those servers receive ordinary network requests from your device.</li>
+    <li>AdsDown does not send browsing logs, app inventory, or statistics to an AdsDown server.</li>
+  </ul>
+
+  <h2>Optional certificate</h2>
+  <p>The app can create a local certificate and save its public certificate file to Downloads if you choose to use the certificate setup. Its private key is protected using Android Keystore and is not uploaded. HTTPS page decryption is not currently implemented; AdsDown does not currently use this certificate to decrypt HTTPS pages. If you install the certificate in Android's user trust store, remove it yourself in Android security settings when you no longer need it. The exported certificate file in Downloads may also need to be deleted manually.</p>
+
+  <h2>Data deletion and control</h2>
+  <p>Stop protection at any time from the app or its persistent notification. Reset statistics in Settings to clear request history and counters. Remove custom filter lists and rules in the Filters screen. Uninstalling the app deletes its private app data; certificates installed in Android's system settings and files exported to Downloads are managed separately by Android and must be removed there.</p>
+
+  <h2>Children</h2>
+  <p>AdsDown is a general-purpose network utility and is not designed specifically for children.</p>
+
+  <h2>Contact</h2>
+  <p>For privacy questions, use <a href="https://github.com/hrishi025/AdsDown/issues">GitHub Issues</a>. Do not post private information in a public issue.</p>
+</main>
+</body>
+</html>

@@ -1,5 +1,6 @@
 package com.adsdown.app
 
+import android.app.AlertDialog
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.VpnService
@@ -66,6 +67,29 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (!Graph.settings.vpnDisclosureAccepted) {
+            showPrivacyDisclosure()
+        } else {
+            showApp()
+        }
+    }
+
+    private fun showPrivacyDisclosure() {
+        AlertDialog.Builder(this)
+            .setTitle("How AdsDown handles your data")
+            .setMessage(
+                "AdsDown uses Android's local VPN service to inspect DNS queries and connection metadata, apply your rules, and show activity and statistics. It reads visible installed apps for per-app controls. This information stays on-device and is not uploaded to an AdsDown server. DNS queries go to your selected resolver; filter lists are downloaded from their publishers. AdsDown does not operate a VPN relay. The full policy is available in Settings > About."
+            )
+            .setPositiveButton("Continue") { _, _ ->
+                Graph.settings.vpnDisclosureAccepted = true
+                showApp()
+            }
+            .setNegativeButton("Not now") { _, _ -> finish() }
+            .setOnCancelListener { finish() }
+            .show()
+    }
+
+    private fun showApp() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
@@ -81,9 +105,14 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun turnOn() {
+        requestVpnPermission()
+    }
+
+    private fun requestVpnPermission() {
         val consent = VpnService.prepare(this)
         if (consent != null) vpnPermission.launch(consent) else BlockerVpnService.start(this)
     }
+
 }
 
 private enum class Tab(val label: String, val icon: ImageVector) {
